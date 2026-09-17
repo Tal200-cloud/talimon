@@ -1,23 +1,33 @@
 import React from 'react';
-import { Code, Server, Wrench, Terminal, Cpu, Database, Layout, PenTool, GitBranch } from 'lucide-react';
+import { Server, Database, Layout, Cpu, Wrench } from 'lucide-react';
 import styles from './Skills.module.css';
 
 const Skills = () => {
   const skillCategories = [
     {
-      title: 'Frontend & Design',
+      title: 'Frontend & Mobile',
       icon: <Layout size={24} />,
-      skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML/CSS', 'UI/UX (Canva)'],
+      skills: ['React', 'React Native', 'Next.js', 'TypeScript', 'JavaScript', 'HTML/CSS'],
     },
     {
-      title: 'Backend & DevOps',
+      title: 'Backend & APIs',
       icon: <Server size={24} />,
-      skills: ['Python', 'Laravel', 'FastAPI', 'NestJS', 'Node.js', 'Docker', 'CI/CD'],
+      skills: ['Python', 'Laravel', 'FastAPI', 'NestJS', 'Flask', 'Node.js', '.NET Framework', 'WPF'],
     },
     {
-      title: 'Tools & Databases',
+      title: 'DevOps & Tools',
+      icon: <Wrench size={24} />,
+      skills: ['Docker', 'Docker Compose', 'CI/CD Pipelines', 'Git / GitHub', 'Yarn', 'ClickUp'],
+    },
+    {
+      title: 'Databases & Storage',
       icon: <Database size={24} />,
-      skills: ['PostgreSQL', 'MySQL', 'SQLite', 'Odoo (ERP)', 'Git/GitHub', 'Accounting Systems'],
+      skills: ['PostgreSQL', 'MySQL', 'SQLite', 'LiteDB', 'Redis', 'Supabase'],
+    },
+    {
+      title: 'SaaS & Enterprise Systems',
+      icon: <Cpu size={24} />,
+      skills: ['Odoo (E-commerce & ERP)', 'Property Management Software', 'Sun Accounting System', 'Oracle Opera PMS'],
     },
   ];
 

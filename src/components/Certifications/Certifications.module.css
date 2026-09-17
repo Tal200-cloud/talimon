@@ -1,0 +1,148 @@
+.certifications {
+  padding: 80px 0;
+}
+
+/* Certs grid */
+.certsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.certCard {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  gap: 0;
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+}
+
+.certCard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-color);
+}
+
+.certBadgeWrapper {
+  background: var(--gradient-1);
+  width: 72px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.certEmoji {
+  font-size: 2rem;
+}
+
+.certBody {
+  padding: 24px;
+  flex: 1;
+}
+
+.certHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.certIcon {
+  color: var(--secondary-color);
+}
+
+.certDate {
+  font-size: 0.8rem;
+  color: var(--gray-color);
+  font-weight: 600;
+  background: var(--glass-bg);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.certTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.certIssuer {
+  font-size: 0.85rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.certDescription {
+  font-size: 0.88rem;
+  color: var(--gray-color);
+  line-height: 1.6;
+}
+
+/* Competencies */
+.competenciesSection {
+  text-align: center;
+}
+
+.competenciesTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--text-color);
+}
+
+.competenciesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.competencyChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-color);
+  transition: var(--transition);
+}
+
+.competencyChip:hover {
+  background: var(--gradient-1);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-3px);
+}
+
+.chipDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.competencyChip:hover .chipDot {
+  background: white;
+}
+
+@media (max-width: 480px) {
+  .certsGrid {
+    grid-template-columns: 1fr;
+  }
+  .certBadgeWrapper {
+    width: 56px;
+  }
+}

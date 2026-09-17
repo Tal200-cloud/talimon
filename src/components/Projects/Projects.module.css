@@ -54,6 +54,7 @@
 .projectImage {
   height: 200px;
   overflow: hidden;
+  position: relative;
 }
 
 .projectImage img {
@@ -65,6 +66,20 @@
 
 .projectCard:hover .projectImage img {
   transform: scale(1.1) rotate(2deg);
+}
+
+.categoryTag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--gradient-1);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 4px 10px;
+  border-radius: 20px;
 }
 
 .projectInfo {

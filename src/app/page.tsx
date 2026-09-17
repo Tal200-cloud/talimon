@@ -6,6 +6,7 @@ import About from "@/components/About/About";
 import Experience from "@/components/Experience/Experience";
 import Skills from "@/components/Skills/Skills";
 import Projects from "@/components/Projects/Projects";
+import Certifications from "@/components/Certifications/Certifications";
 import Contact from "@/components/Contact/Contact";
 import Footer from "@/components/Footer/Footer";
 import BackToTop from "@/components/BackToTop/BackToTop";
@@ -22,6 +23,7 @@ export default function Home() {
       <Experience />
       <Skills />
       <Projects />
+      <Certifications />
       <Contact />
       <Footer />
       <BackToTop />
