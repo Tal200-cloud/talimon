@@ -61,6 +61,7 @@
 
 .points li {
   position: relative;
+  max-width: 76ch;
   padding-left: 24px;
   font-size: 1rem;
   line-height: 1.62;

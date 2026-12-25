@@ -88,6 +88,14 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Large desktops: step the whole type scale up so the wider layout
+   stays in proportion. */
+@media (min-width: 1600px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+
 body {
   position: relative;
   min-height: 100vh;
@@ -160,9 +168,9 @@ button {
 ------------------------------------------------------------------- */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1600px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 5vw, 48px);
+  padding-inline: clamp(20px, 4vw, 56px);
 }
 
 .section {

@@ -203,7 +203,7 @@
 
   .featured .media {
     aspect-ratio: auto;
-    min-height: 380px;
+    min-height: clamp(380px, 27vw, 480px);
   }
 
   .featured .media img {
