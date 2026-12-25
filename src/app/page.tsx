@@ -1,5 +1,3 @@
-'use client';
-
 import Navbar from "@/components/Navbar/Navbar";
 import Hero from "@/components/Hero/Hero";
 import About from "@/components/About/About";
@@ -10,23 +8,24 @@ import Certifications from "@/components/Certifications/Certifications";
 import Contact from "@/components/Contact/Contact";
 import Footer from "@/components/Footer/Footer";
 import BackToTop from "@/components/BackToTop/BackToTop";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
 
 export default function Home() {
-  useScrollReveal();
-
   return (
-    <main>
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Certifications />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Certifications />
+        <Contact />
+      </main>
       <Footer />
       <BackToTop />
-    </main>
+      <ScrollReveal />
+    </>
   );
 }

@@ -1,6 +1,8 @@
 import React from 'react';
 
-export const WhatsAppIcon = ({ size = 24, className = '', ...props }: any) => {
+type WhatsAppIconProps = React.SVGProps<SVGSVGElement> & { size?: number };
+
+export const WhatsAppIcon = ({ size = 24, className = '', ...props }: WhatsAppIconProps) => {
   return (
     <svg 
       viewBox="0 0 24 24" 

@@ -1,20 +1,19 @@
-'use client';
-
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import styles from './Projects.module.css';
 
 const projectsData = [
   {
     title: 'Telemedicine Platform',
     description: 'Comprehensive telemedicine application with a FastAPI backend, PostgreSQL, and Redis. Features a PWA-enabled React Vite web frontend and React Native mobile app, fully containerised with Docker.',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
     category: 'fullstack',
     tech: ['FastAPI', 'React', 'React Native', 'PostgreSQL', 'Redis', 'Docker'],
   },
   {
     title: 'Ecommerce SaaS Product',
     description: 'A robust platform designed to seamlessly connect retailers with producers and wholesalers, optimising the B2B supply chain.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
     category: 'fullstack',
     tech: ['Laravel', 'MySQL', 'Next.js'],
   },
@@ -67,34 +66,72 @@ const categoryLabel: Record<string, string> = {
   desktop: 'Desktop',
 };
 
+// The first two projects get the wide, featured treatment; the rest fill the grid.
+const FEATURED_COUNT = 2;
+
 const Projects = () => {
   return (
-    <section id="projects" className={styles.projects}>
+    <section id="projects" className="section">
       <div className="container">
-        <h2 className="section-title slide-up">Featured Projects</h2>
-
-        <div className={styles.projectsGrid}>
-          {projectsData.map((project, index) => (
-            <div
-              key={index}
-              className={`${styles.projectCard} fade-in`}
-              style={{ animationDelay: `${index * 0.08}s` }}
+        <header className={`${styles.head} reveal`}>
+          <div>
+            <p className="eyebrow">Selected projects</p>
+            <h2 className="section-title">Software built around real operations.</h2>
+          </div>
+          <div className={styles.headAside}>
+            <p>
+              Eight builds spanning healthcare, commerce, property and enterprise operations,
+              across web, mobile and desktop.
+            </p>
+            <a
+              href="https://github.com/Tal200-cloud"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.headLink}
             >
-              <div className={styles.projectImage}>
-                <img src={project.image} alt={project.title} />
-                <span className={styles.categoryTag}>{categoryLabel[project.category] ?? project.category}</span>
-              </div>
-              <div className={styles.projectInfo}>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className={styles.projectTech}>
-                  {project.tech.map((tech, tIndex) => (
-                    <span key={tIndex}>{tech}</span>
-                  ))}
+              More on GitHub <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </header>
+
+        <div className={styles.grid}>
+          {projectsData.map((project, index) => {
+            const featured = index < FEATURED_COUNT;
+            return (
+              <article
+                key={project.title}
+                className={`${styles.card} ${featured ? styles.featured : ''} reveal`}
+                style={
+                  featured
+                    ? undefined
+                    : ({ '--reveal-delay': `${((index - FEATURED_COUNT) % 3) * 90}ms` } as React.CSSProperties)
+                }
+              >
+                <div className={styles.media}>
+                  <img
+                    src={project.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className={project.image.startsWith('/') ? styles.screenshot : undefined}
+                  />
                 </div>
-              </div>
-            </div>
-          ))}
+                <div className={styles.body}>
+                  <p className={styles.meta}>
+                    <span className={styles.index}>{String(index + 1).padStart(2, '0')}</span>
+                    <span>{categoryLabel[project.category] ?? project.category}</span>
+                  </p>
+                  <h3 className={styles.title}>{project.title}</h3>
+                  <p className={styles.description}>{project.description}</p>
+                  <ul className={styles.tech} aria-label="Technologies used">
+                    {project.tech.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

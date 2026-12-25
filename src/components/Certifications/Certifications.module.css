@@ -1,148 +1,97 @@
-.certifications {
-  padding: 80px 0;
-}
-
-/* Certs grid */
-.certsGrid {
+.item {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 24px;
-  margin-bottom: 60px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 30px;
+  border-top: 1px solid var(--line);
 }
 
-.certCard {
-  background: var(--card-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  overflow: hidden;
-  display: flex;
-  gap: 0;
-  transition: var(--transition);
-  backdrop-filter: blur(10px);
+.item:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
-.certCard:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--primary-color);
-}
-
-.certBadgeWrapper {
-  background: var(--gradient-1);
-  width: 72px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.certEmoji {
-  font-size: 2rem;
-}
-
-.certBody {
-  padding: 24px;
-  flex: 1;
-}
-
-.certHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.certIcon {
-  color: var(--secondary-color);
-}
-
-.certDate {
-  font-size: 0.8rem;
-  color: var(--gray-color);
-  font-weight: 600;
-  background: var(--glass-bg);
-  padding: 3px 10px;
-  border-radius: 20px;
-}
-
-.certTitle {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-color);
-  margin-bottom: 4px;
-  line-height: 1.4;
-}
-
-.certIssuer {
-  font-size: 0.85rem;
-  color: var(--primary-color);
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.certDescription {
-  font-size: 0.88rem;
-  color: var(--gray-color);
-  line-height: 1.6;
-}
-
-/* Competencies */
-.competenciesSection {
-  text-align: center;
-}
-
-.competenciesTitle {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 24px;
-  color: var(--text-color);
-}
-
-.competenciesGrid {
+.meta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-}
-
-.competencyChip {
-  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  padding: 10px 20px;
-  border-radius: 50px;
-  font-size: 0.95rem;
+  gap: 12px;
+}
+
+.date {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.title {
+  font-family: var(--font-display), Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.375rem, 2vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+.issuer {
+  margin-top: 6px;
+  font-size: 1rem;
   font-weight: 500;
-  color: var(--text-color);
-  transition: var(--transition);
 }
 
-.competencyChip:hover {
-  background: var(--gradient-1);
-  color: white;
-  border-color: transparent;
-  transform: translateY(-3px);
+.description {
+  margin-top: 12px;
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--text-muted);
 }
 
-.chipDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--primary-color);
-  flex-shrink: 0;
+.competencies {
+  margin-top: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-strong);
 }
 
-.competencyChip:hover .chipDot {
-  background: white;
+.competencyList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 14px;
 }
 
-@media (max-width: 480px) {
-  .certsGrid {
-    grid-template-columns: 1fr;
+.competencyList li {
+  position: relative;
+  padding: 13px 0 13px 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.competencyList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: var(--accent);
+}
+
+@media (min-width: 640px) {
+  .item {
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 32px;
   }
-  .certBadgeWrapper {
-    width: 56px;
+
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 5px;
+  }
+
+  .competencyList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
   }
 }

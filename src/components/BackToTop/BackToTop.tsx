@@ -8,15 +8,9 @@ const BackToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
+    const toggleVisibility = () => setIsVisible(window.scrollY > 600);
 
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
@@ -29,11 +23,13 @@ const BackToTop = () => {
 
   return (
     <button
+      type="button"
       className={`${styles.backToTop} ${isVisible ? styles.visible : ''}`}
       onClick={scrollToTop}
       aria-label="Back to top"
+      tabIndex={isVisible ? 0 : -1}
     >
-      <ArrowUp size={24} />
+      <ArrowUp size={20} />
     </button>
   );
 };
